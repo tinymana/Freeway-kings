@@ -1,0 +1,402 @@
+#5
+71|Basilone Road
+72|Cristianitos Road
+73|Avenida Magdalena
+74|El Camino Real
+75|Avenida Presidio
+76|Avenida Pico
+77|Avenida Vista Hermosa
+78|Camino de Estrella
+79|Camino Las Ramblas
+81|Camino Capistrano
+82|Ortega Highway
+83|Junipero Serra Road
+85B|Avery Parkway
+86|Crown Valley Parkway
+88|Oso Parkway
+89|La Paz Road
+90|Alicia Parkway
+91|El Toro Road
+92A|Lake Forest Drive
+92B|Bake Parkway
+94B|Alton Parkway
+96|Sand Canyon Avenue
+97|Jeffrey Road
+99|Culver Drive
+100|Jamboree Road
+101A|Tustin Ranch Road
+101B|Red Hill Avenue
+102|Newport Avenue
+104A|Grand Avenue
+104B|Santa Ana Boulevard
+105A|17th Street
+105B|Main Street
+107C|The City Drive
+109A|Katella Avenue
+109B|Anaheim Boulevard
+110A|Harbor Boulevard
+110B|Ball Road
+111|Lincoln Avenue
+112|Euclid Street
+113|Brookhurst Street
+114A|Magnolia Avenue
+115|Auto Center Drive
+116|Beach Boulevard
+117|Artesia Boulevard
+118|Valley View Avenue
+119|Carmenita Road
+120|Rosecrans Avenue
+121|Norwalk Boulevard
+122|Imperial Highway
+123|Florence Avenue
+125|Lakewood Boulevard
+126A|Paramount Boulevard
+126B|Slauson Avenue
+128A|Garfield Avenue
+128B|Washington Boulevard
+129|Atlantic Boulevard
+131B|Indiana Street
+132|Calzona Street
+133|Grande Vista Avenue
+135B|Cesar Chavez Avenue
+136A|Main Street
+136B|Broadway
+137B|Figueroa Street
+138|Stadium Way
+139|Glendale Freeway
+140A|Fletcher Drive
+140B|Glendale Boulevard
+141|Los Feliz Boulevard
+142|Colorado Street
+144|Ventura Freeway
+145A|Western Avenue
+145B|Alameda Avenue
+146A|Olive Avenue
+146B|Burbank Boulevard
+#405
+1C|Irvine Center Drive
+3|Sand Canyon Avenue
+4|Jeffrey Road
+5|Culver Drive
+7|Jamboree Road
+8|MacArthur Boulevard
+9B|Bristol Street
+11A|Fairview Road
+11B|Harbor Boulevard
+12|Euclid Street
+14|Brookhurst Street
+15A|Warner Avenue
+15B|Magnolia Street
+16|Beach Boulevard
+18|Goldenwest Street
+19|Westminster Boulevard
+22|Seal Beach Boulevard
+24B|Studebaker Road
+25|Palo Verde Avenue
+26A|Woodruff Avenue
+26B|Bellflower Boulevard
+27|Lakewood Boulevard
+29A|Cherry Avenue
+29C|Orange Avenue
+30A|Atlantic Avenue
+30B|Long Beach Boulevard
+32C|Santa Fe Avenue
+33A|Alameda Street
+33B|Wilmington Avenue
+34|Carson Street
+35|Avalon Boulevard
+36|Main Street
+37B|Vermont Avenue
+38A|Normandie Avenue
+38B|Western Avenue
+39|Crenshaw Boulevard
+40A|Artesia Boulevard
+40B|Redondo Beach Boulevard
+42A|Hawthorne Boulevard
+42B|Inglewood Avenue
+43|Rosecrans Avenue
+44|El Segundo Boulevard
+46A|Century Boulevard
+47|La Cienega Boulevard
+48|La Tijera Boulevard
+49A|Howard Hughes Parkway
+49B|Sepulveda Boulevard
+50|Jefferson Boulevard
+51|Culver Boulevard
+52|Venice Boulevard
+53A|National Boulevard
+54|Olympic Boulevard
+55A|Santa Monica Boulevard
+55B|Wilshire Boulevard
+56|Montana Avenue
+57A|Sunset Boulevard
+57B|Moraga Drive
+59|Getty Center Drive
+61|Mulholland Drive
+#73
+2|Greenfield Drive
+3A|Moulton Parkway
+3B|La Paz Road
+4|Aliso Creek Road
+5|Glenwood Drive
+6|El Toro Road
+11|Newport Coast Drive
+12|Bonita Canyon Drive
+13|Bison Avenue
+14A|MacArthur Boulevard
+14B|University Drive
+15|Jamboree Road
+16|Campus Drive
+17C|Bear Street
+#55
+3|Victoria Street
+4|Del Mar Avenue
+5C|Baker Street
+7|MacArthur Boulevard
+8|Dyer Road
+9|Edinger Avenue
+11B|Irvine Boulevard
+12|17th Street
+14|Chapman Avenue
+15|Katella Avenue
+17|Lincoln Avenue
+#57
+1D|Chapman Avenue
+1E|Orangewood Avenue
+2|Katella Avenue
+3|Ball Road
+4|Lincoln Avenue
+6A|Orangethorpe Avenue
+6B|Chapman Avenue
+7|Nutwood Avenue
+8|Yorba Linda Boulevard
+9|Imperial Highway
+10|Lambert Road
+11|Tonner Canyon Road
+13|Brea Canyon Road
+14|Diamond Bar Boulevard
+15|Pathfinder Road
+16|Pomona Freeway
+18|Sunset Crossing Road
+20|Temple Avenue
+#22
+5|Valley View Street
+7|Knott Street
+8|Beach Boulevard
+9|Magnolia Street
+10|Brookhurst Street
+11|Euclid Street
+12|Harbor Boulevard
+13|Fairview Street
+14B|Bristol Street
+15|Main Street
+16|Glassell Street
+17A|Tustin Avenue
+#91
+7A|Main Street
+7B|Avalon Boulevard
+8|Central Avenue
+9|Wilmington Avenue
+10A|Acacia Avenue
+10B|Alameda Street
+11|Long Beach Boulevard
+12C|Atlantic Avenue
+13|Cherry Avenue
+14A|Paramount Boulevard
+14B|Downey Avenue
+15A|Lakewood Boulevard
+15B|Clark Avenue
+16|Bellflower Boulevard
+18|Pioneer Boulevard
+19A|Norwalk Boulevard
+19B|Bloomfield Avenue
+19C|Shoemaker Avenue
+20|Carmenita Road
+21|Valley View Street
+23A|Knott Avenue
+23B|Beach Boulevard
+26|Brookhurst Street
+27|Euclid Street
+28|Harbor Boulevard
+29|Raymond Avenue
+30A|State College Boulevard
+32|Kraemer Boulevard
+33|Tustin Avenue
+35|Lakeview Avenue
+36|Imperial Highway
+39|Weir Canyon Road
+41|Gypsum Canyon Road
+42|Coal Canyon Road
+44|Green River Road
+#133
+LagCanRd_N|Laguna Canyon Road
+9|Barranca Parkway
+12|Irvine Boulevard
+#241
+14|Oso Parkway
+18|Antonio Parkway
+19|Santa Margarita Parkway
+20|Los Alisos Boulevard
+22A|Portola Parkway
+22B|Lake Forest Drive
+23|Alton Parkway
+25|Portola Parkway
+33|Santiago Canyon Road
+#605
+1B|Katella Avenue
+2|Spring Street
+3|Carson Street
+5A|Del Amo Boulevard
+5B|South Street
+7B|Alondra Boulevard
+9A|Rosecrans Avenue
+10|Firestone Boulevard
+12|Telegraph Road
+13|Slauson Avenue
+14A|Washington Boulevard
+15|Whittier Boulevard
+16|Beverly Boulevard
+17|Rose Hills Road
+18|Peck Road
+19|Pomona Freeway
+21|Valley Boulevard
+#710
+1E|Pico Avenue
+1D|Anaheim Street
+2|Pacific Coast Highway
+3|Willow Street
+4A|Wardlow Road
+6|Del Amo Boulevard
+7|Long Beach Boulevard
+9|Alondra Boulevard
+10|Rosecrans Avenue
+12|Imperial Highway
+13|Firestone Boulevard
+15|Florence Avenue
+17A|Bandini Boulevard
+17C|Washington Boulevard
+20A|3rd Street
+20C|Cesar Chavez Avenue
+#110
+1B|Channel Street
+3A|Harry Bridges Boulevard
+3B|Anaheim Street
+4|Pacific Coast Highway
+5|Sepulveda Boulevard
+7A|223rd Street
+7|Carson Street
+8|Torrance Boulevard
+11|Redondo Beach Boulevard
+12|Rosecrans Avenue
+13|El Segundo Boulevard
+15|Century Boulevard
+16|Manchester Avenue
+17|Florence Avenue
+18A|Gage Avenue
+18B|Slauson Avenue
+19A|51st Street
+19|Vernon Avenue
+20A|Martin Luther King Jr. Boulevard
+20B|Exposition Boulevard
+20C|Adams Boulevard
+22A|Olympic Boulevard
+22B|9th Street
+23A|Wilshire Boulevard
+23B|4th Street
+24B|Sunset Boulevard
+24C|Hill Street
+24D|Stadium Way
+25|Solano Avenue
+27|Avenue 43
+28A|Avenue 52
+28B|Via Marisol
+29|Avenue 60
+30A|Avenue 64
+30B|Bridewell Street
+31A|Orange Grove Avenue
+31B|Fair Oaks Avenue
+GleSt|Glenarm Street
+#10
+1A|4th Street
+1B|Lincoln Boulevard
+2A|Centinela Avenue
+2B|Bundy Drive
+4|Overland Avenue
+5|National Boulevard
+6|Robertson Boulevard
+7A|La Cienega Boulevard
+7B|Fairfax Avenue
+8|La Brea Avenue
+9|Crenshaw Boulevard
+10|Arlington Avenue
+11|Western Avenue
+12B|Vermont Avenue
+12C|Hoover Street
+14A|Los Angeles Street
+14B|San Pedro Street
+15A|Central Avenue
+15B|Alameda Street
+16A|Santa Fe Avenue
+19C|Soto Street
+20A|City Terrace Drive
+20B|Eastern Avenue
+22|Fremont Avenue
+23A|Atlantic Boulevard
+23B|Garfield Avenue
+24|New Avenue
+25A|Del Mar Avenue
+25B|San Gabriel Boulevard
+26A|Walnut Grove Avenue
+26B|Rosemead Boulevard
+27|Baldwin Avenue
+28|Santa Anita Avenue
+29A|Peck Road
+30|Garvey Avenue
+32A|Baldwin Park Boulevard
+32B|Francisquito Avenue
+33|Puente Avenue
+35|Vincent Avenue
+36|Azusa Avenue
+37A|Citrus Street
+37B|Barranca Street
+38B|Holt Avenue
+40|Via Verde
+#105
+1D|Nash Street
+3|Prairie Avenue
+5|Crenshaw Boulevard
+7A|Vermont Avenue
+9|Central Avenue
+10|Wilmington Avenue
+12|Long Beach Boulevard
+14|Garfield Avenue
+15|Paramount Boulevard
+16|Lakewood Boulevard
+17|Bellflower Boulevard
+#101
+1C|Mission Road
+2A|Alameda Street
+2B|Los Angeles Street
+2C|Spring Street
+3A|Grand Avenue
+4A|Glendale Boulevard
+4B|Alvarado Street
+5A|Rampart Boulevard
+5B|Silver Lake Boulevard
+6A|Vermont Avenue
+6B|Melrose Avenue
+7|Santa Monica Boulevard
+8A|Sunset Boulevard
+8B|Hollywood Boulevard
+8C|Gower Street
+9A|Vine Street
+9B|Cahuenga Boulevard
+9C|Highland Avenue
+11|Barham Boulevard
+11B|Universal Center Drive
+12A|Lankershim Boulevard
+14|Laurel Canyon Boulevard
+15|Coldwater Canyon Avenue
+16|Woodman Avenue
+17|Van Nuys Boulevard
+18|Sepulveda Boulevard

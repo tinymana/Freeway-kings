@@ -1,0 +1,43 @@
+/** Fictional cars with real-world dimensions (metres, kg, hp). Every maker and model name is invented. */
+export type Body = 'hatch' | 'coupe' | 'fastback' | 'roadster' | 'sedan' | 'notch' | 'muscle' | 'wedge' | 'rear' | 'suv' | 'pickup' | 'van' | 'semi';
+export type Engine = 'i4' | 'i4hi' | 'i6' | 'v6' | 'v8' | 'v8old' | 'rotary' | 'flat4' | 'flat6' | 'v12';
+export type Drive = 'FWD' | 'RWD' | 'AWD';
+export type Class = 'budget' | 'import' | 'muscle' | 'euro' | 'exotic';
+export interface CarModel {
+  id: string; maker: string; name: string; years: [number, number]; body: Body; L: number; W: number; H: number; wb: number;
+  kg: number; front: number; hp: number; peak: number; redline: number; eng: Engine; litres: number; drive: Drive; gears: number[]; final: number; tire: number; cd: number; boost: number;
+  price: number; cls: Class[]; lights: 'square' | 'pop' | 'round' | 'slim' | 'quad'; tails: 'bar' | 'round2' | 'round3' | 'block' | 'tall'; blurb: string; rare?: number;
+}
+const G5 = [3.4, 2.0, 1.36, 1.03, 0.82], G6 = [3.6, 2.2, 1.55, 1.18, 0.95, 0.77], G4 = [2.6, 1.7, 1.25, 1.0];
+type T = [string, string, string, [number, number], Body, number, number, number, number, number, number, number, number, number, Engine, number, Drive, number[], number, number, number, number, number, Class[], CarModel['lights'], CarModel['tails'], string, number?];
+const RAW: T[] = [
+  // id maker name years body L W H wb kg front hp peak redline eng litres drive gears final tire cd boost price classes lights tails blurb
+  ['cive', 'Hanabi', 'Cive Si', [1992, 1995], 'hatch', 4.07, 1.7, 1.34, 2.57, 1080, .61, 125, 6600, 7200, 'i4hi', 1.6, 'FWD', G5, 4.25, .86, .32, 0, 3600, ['budget', 'import'], 'slim', 'block', 'Light, revvy and everywhere. There is a part for everything.'],
+  ['crz', 'Hanabi', 'CR-Zeta', [1988, 1991], 'hatch', 3.76, 1.67, 1.27, 2.3, 970, .62, 108, 6000, 7000, 'i4hi', 1.6, 'FWD', G5, 4.25, .85, .3, 0, 2700, ['budget', 'import'], 'slim', 'bar', 'Under a ton, short and nervous. A giant killer with a swap.'],
+  ['integ', 'Hanabi', 'Integris GS', [1994, 2001], 'coupe', 4.38, 1.71, 1.34, 2.57, 1190, .62, 142, 6300, 7300, 'i4hi', 1.8, 'FWD', G5, 4.27, .88, .32, 0, 5200, ['budget', 'import'], 'round', 'bar', 'The sharpest front-driver of its day. Loves the top of the tach.'],
+  ['roadlet', 'Kitsune', 'Roadlet', [1990, 1997], 'roadster', 3.95, 1.68, 1.22, 2.27, 970, .52, 116, 6500, 7200, 'i4', 1.6, 'RWD', G5, 4.3, .87, .38, 0, 3400, ['budget', 'import'], 'pop', 'round2', 'No power, perfect balance. Teaches you everything.'],
+  ['s240', 'Raiden', 'S240', [1989, 1994], 'fastback', 4.52, 1.69, 1.29, 2.47, 1230, .55, 155, 5600, 6500, 'i4', 2.4, 'RWD', G5, 4.08, .87, .31, 0, 4200, ['budget', 'import'], 'pop', 'bar', 'A blank canvas with a truck engine. Everyone regrets selling one.'],
+  ['corsa', 'Toshiro', 'Corsa GT-86', [1984, 1987], 'hatch', 4.2, 1.63, 1.33, 2.4, 1010, .53, 112, 6600, 7500, 'i4hi', 1.6, 'RWD', G5, 4.3, .84, .35, 0, 3900, ['budget', 'import'], 'pop', 'block', 'Forty years of canyon folklore in a plain wrapper.'],
+  ['eclat', 'Meridian', 'Eclat GSX', [1992, 1998], 'coupe', 4.38, 1.74, 1.31, 2.51, 1420, .59, 195, 6000, 7000, 'i4', 2.0, 'AWD', G5, 4.15, .88, .3, .7, 5600, ['budget', 'import'], 'slim', 'bar', 'Turbo and four driven wheels on a budget. Check the crank.'],
+  ['rallye', 'Volker', 'Rallye GTI', [1990, 1998], 'hatch', 4.02, 1.7, 1.41, 2.47, 1080, .62, 134, 5800, 6800, 'i4', 2.0, 'FWD', G5, 3.94, .87, .34, 0, 3300, ['budget', 'euro'], 'quad', 'block', 'Torquey, tough and boxy. Lifts a wheel when it is happy.'],
+  ['stallion', 'Harlan', 'Stallion 5.0', [1987, 1993], 'notch', 4.56, 1.73, 1.32, 2.55, 1440, .57, 225, 4400, 6000, 'v8', 5.0, 'RWD', G5, 3.27, .85, .36, 0, 4600, ['budget', 'muscle'], 'square', 'block', 'Cheap V8 torque and a chassis that keeps you honest.'],
+  ['b328', 'Bergmann', '328 Sport', [1992, 1999], 'sedan', 4.43, 1.7, 1.37, 2.7, 1400, .5, 190, 5300, 6700, 'i6', 2.8, 'RWD', G5, 3.15, .89, .31, 0, 6400, ['budget', 'euro'], 'quad', 'block', 'Straight six, even weight, scary cooling system.'],
+  ['camellia', 'Toshiro', 'Camellia LE', [1992, 1996], 'sedan', 4.77, 1.77, 1.4, 2.62, 1400, .63, 130, 5400, 6000, 'i4', 2.2, 'FWD', G4, 3.7, .8, .31, 0, 1700, ['budget'], 'square', 'bar', 'Beige, bulletproof and invisible. That can be useful.'],
+  ['rex', 'Kitsune', 'Rotaris R2', [1993, 1995], 'fastback', 4.29, 1.76, 1.23, 2.43, 1270, .5, 255, 6500, 8000, 'rotary', 1.3, 'RWD', G5, 4.1, .95, .29, .7, 21000, ['import'], 'pop', 'bar', 'Twin turbos, tiny engine, huge temper.', .5],
+  ['suprema', 'Toshiro', 'Suprema TT', [1993, 1998], 'fastback', 4.52, 1.81, 1.27, 2.55, 1570, .53, 320, 5600, 6800, 'i6', 3.0, 'RWD', G6, 3.27, .95, .31, .75, 32000, ['import'], 'round', 'round3', 'An iron-block six that treats 700 horsepower as a suggestion.', .4],
+  ['gtx', 'Raiden', 'Skybolt GTX', [1995, 2002], 'coupe', 4.6, 1.79, 1.36, 2.67, 1560, .55, 325, 6800, 8000, 'i6', 2.6, 'AWD', G6, 3.55, .97, .34, .8, 46000, ['import'], 'square', 'round2', 'Four driven wheels and a grey-market import file an inch thick.', .3],
+  ['wrz', 'Pleiad', 'WRZ', [2002, 2005], 'sedan', 4.4, 1.73, 1.44, 2.52, 1400, .58, 227, 6000, 7000, 'flat4', 2.0, 'AWD', G5, 3.9, .9, .33, .9, 11500, ['import'], 'round', 'block', 'Off-beat boxer rumble and traction in any weather.'],
+  ['evolve', 'Meridian', 'Evolve VI', [1999, 2003], 'sedan', 4.35, 1.77, 1.41, 2.51, 1360, .6, 276, 6500, 7500, 'i4', 2.0, 'AWD', G5, 4.5, .97, .36, 1.1, 24000, ['import'], 'slim', 'block', 'A rally car that kept its number plates.', .5],
+  ['nxr', 'Hanabi', 'NXR', [1991, 1996], 'wedge', 4.43, 1.81, 1.17, 2.53, 1370, .42, 270, 7100, 8000, 'v6', 3.0, 'RWD', G5, 4.06, .98, .32, 0, 42000, ['import', 'exotic'], 'pop', 'bar', 'Aluminium, mid-engined and beautifully calm at the limit.', .3],
+  ['magnum', 'Harlan', 'Magnum R/T', [1969, 1971], 'muscle', 4.87, 1.94, 1.29, 2.79, 1700, .57, 375, 4800, 5800, 'v8old', 7.2, 'RWD', G4, 3.55, .84, .45, 0, 28000, ['muscle'], 'quad', 'bar', 'Seven litres, drum-brake manners, zero apologies.', .5],
+  ['colt70', 'Harlan', 'Stallion Mach 351', [1969, 1973], 'muscle', 4.76, 1.82, 1.28, 2.74, 1560, .56, 300, 5400, 6000, 'v8old', 5.8, 'RWD', G4, 3.5, .84, .44, 0, 16500, ['muscle'], 'round', 'block', 'The poster on the wall, with surface rust.'],
+  ['corvo', 'Harlan', 'Corvo C5', [1997, 2004], 'wedge', 4.57, 1.87, 1.21, 2.65, 1470, .51, 345, 5600, 6200, 'v8', 5.7, 'RWD', G6, 3.42, .97, .29, 0, 19500, ['muscle', 'exotic'], 'pop', 'round2', 'Tall gearing and low drag. Built for exactly this road.'],
+  ['trans', 'Harlan', 'Firehawk SS', [1993, 2002], 'fastback', 4.91, 1.88, 1.32, 2.57, 1560, .55, 310, 5200, 6200, 'v8', 5.7, 'RWD', G6, 3.42, .89, .34, 0, 9800, ['muscle'], 'slim', 'bar', 'Half the price of the plastic car, most of the speed.'],
+  ['m5', 'Bergmann', '540 M', [1997, 2003], 'sedan', 4.78, 1.8, 1.43, 2.83, 1720, .52, 394, 6600, 7000, 'v8', 4.9, 'RWD', G6, 3.15, .95, .31, 0, 27000, ['euro'], 'quad', 'block', 'A board meeting with 400 horsepower.', .5],
+  ['zuffen', 'Zuffen', '930 Turbo', [1986, 1994], 'rear', 4.29, 1.78, 1.31, 2.27, 1390, .4, 300, 5700, 6700, 'flat6', 3.3, 'RWD', G5, 3.44, .95, .37, .8, 52000, ['euro', 'exotic'], 'round', 'bar', 'Engine out back, boost all at once. Respect it.', .3],
+  ['vespero', 'Vespero', 'Diavola V12', [1991, 1999], 'wedge', 4.46, 2.04, 1.12, 2.65, 1580, .42, 485, 7000, 7600, 'v12', 5.7, 'RWD', G5, 2.86, 1.02, .33, 0, 125000, ['exotic'], 'pop', 'round2', 'A V12, no visibility and no regrets.', .2],
+  ['testa', 'Vespero', 'Quattro F355', [1994, 1999], 'wedge', 4.25, 1.9, 1.17, 2.45, 1420, .42, 375, 8250, 8600, 'v8', 3.5, 'RWD', G6, 3.9, 1.0, .33, 0, 88000, ['exotic'], 'pop', 'round2', 'Nobody hears it and asks what it is.', .25],
+];
+export const CARS: CarModel[] = RAW.map(r => ({ id: r[0], maker: r[1], name: r[2], years: r[3], body: r[4], L: r[5], W: r[6], H: r[7], wb: r[8], kg: r[9], front: r[10], hp: r[11], peak: r[12], redline: r[13], eng: r[14], litres: r[15], drive: r[16], gears: r[17], final: r[18], tire: r[19], cd: r[20], boost: r[21], price: r[22], cls: r[23], lights: r[24], tails: r[25], blurb: r[26], rare: r[27] ?? 1 }));
+export const carById = (id: string) => CARS.find(c => c.id === id)!;
+export const PAINTS: [string, string][] = [['Chalk white', '#e9ebea'], ['Jet black', '#0b0c10'], ['Silver', '#aeb4ba'], ['Gunmetal', '#4b5057'], ['Bayside blue', '#1746b4'], ['Midnight purple', '#3a1f5c'], ['Signal red', '#b9141c'], ['Sunburst yellow', '#e8a90c'], ['Hunter green', '#12402c'], ['Champagne', '#b9a27c'], ['Burnt orange', '#d2500f'], ['Teal pearl', '#0f6f78'], ['Hot pink', '#e0307a'], ['Beige', '#b7a98c']];

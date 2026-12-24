@@ -1,0 +1,8 @@
+<!doctype html><body style="margin:0;background:#222"><script type="module">
+import * as THREE from 'three';import {CarMesh} from '/src/render/carmodel.ts';import {CARS} from '/src/data/cars.ts';import {Sky} from '/src/render/sky.ts';
+const q=new URLSearchParams(location.search),ids=(q.get('c')||'cive,suprema,magnum,vespero').split(','),r=new THREE.WebGLRenderer({antialias:true});r.setSize(1500,850);document.body.append(r.domElement);r.toneMapping=THREE.ACESFilmicToneMapping;
+const s=new THREE.Scene(),k=new Sky(s,r);k.update(+(q.get('m')||1080),'clear',1,0,r,true);s.fog=null;const cam=new THREE.PerspectiveCamera(32,1500/850,.1,500);
+const g=new THREE.Mesh(new THREE.CircleGeometry(60,40).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x3a3b3f,roughness:.5}));s.add(g);
+const cols=['#1746b4','#e8a90c','#b9141c','#e9ebea'];ids.forEach((id,i)=>{const m=CARS.find(c=>c.id===id)||{body:id,L:4.7,W:1.8,H:id=='van'?1.95:1.78,wb:2.7};const c=new CarMesh(m,{paint:cols[i%4],finish:'metallic',wheel:i%4,rim:'#b8bcc2',wing:i==1?2:0,kit:i==1?1:0,hood:0,tint:.8,glow:'',stripe:i==2?'#eeeeee':'',plate:'SOCALR'});c.update(.15,0,0,0,false,.6);const col=i%2,row=i>>1;c.group.position.set((col-.5)*5.2,0,row*6.2-2);c.group.rotation.y=(q.get('r')?Math.PI:0)+.0;s.add(c.group)});
+const v=(q.get('v')||'-9,3.4,-12').split(',').map(Number);cam.position.set(...v);cam.lookAt(0,.5,.8);r.render(s,cam);document.title='ready'
+</script></body>
