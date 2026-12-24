@@ -1,0 +1,8 @@
+import type { Crew } from '../data/crews';
+/** Crew logos as small inline SVG badges. */
+const M: Record<string, string> = {
+  wave: '<path d="M8 36c8 0 8-14 20-14 9 0 12 8 7 13 9 2 14-5 21-5v16H8z"/>', diamond: '<path d="M32 9 54 32 32 55 10 32z"/><path d="M32 20 43 32 32 44 21 32z" fill="var(--b)"/>', zero: '<path fill-rule="evenodd" d="M32 8c13 0 18 11 18 24S45 56 32 56 14 45 14 32 19 8 32 8zm0 11c-6 0-7 7-7 13s1 13 7 13 7-7 7-13-1-13-7-13z"/>', blade: '<path d="M11 49 44 12c7 1 9 5 9 10L23 53z"/><path d="M9 51l9-9 6 6-9 9z" fill="#fff"/>',
+  hound: '<path d="M14 14l11 6h14l11-6-2 21-9 17H25l-9-17z"/><path d="M22 30h7v5zM42 30h-7v5zM28 43h8l-4 5z" fill="var(--b)"/>', star: '<path d="M32 7l7 17 18 1-14 12 5 18-16-10-16 10 5-18L7 25l18-1z"/>', fang: '<path d="M10 14h44c-1 13-6 21-12 25l-3-13H25l-3 13C16 35 11 27 10 14z"/><path d="M27 30l3 25 2-14 2 14 3-25z"/>', shield: '<path d="M12 12c8 5 12 1 20-2 8 3 12 7 20 2 6 21-3 36-20 44C15 48 6 33 12 12z"/><path d="M13 21h38v5H13z" fill="var(--b)"/>',
+  tower: '<path d="M28 6h8v8h6v12h6v30H16V26h6V14h6z"/><path d="M26 20h4v5h-4zM34 20h4v5h-4zM22 32h5v6h-5zM30 32h5v6h-5zM38 32h5v6h-5zM22 43h5v6h-5zM38 43h5v6h-5z" fill="var(--b)"/>', marquee: '<path d="M8 18h48v28H8z"/><path d="M14 24h36v16H14z" fill="var(--b)"/><path d="M32 25l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z"/>', crown: '<path d="M8 47 11 18l12 13 9-19 9 19 12-13 3 29z"/><path d="M8 50h48v6H8z"/>',
+};
+export const crest = (c: Crew, s = 44) => `<svg class="crest" width="${s}" height="${s}" viewBox="0 0 64 64" style="--b:${c.color2}" aria-hidden="true"><rect width="64" height="64" rx="12" fill="${c.color2}"/><g fill="${c.color}">${M[c.mark]}</g></svg>`;

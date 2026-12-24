@@ -22,7 +22,7 @@ export const buildOf = (o: OwnedCar): Build => ({ model: o.model, parts: o.parts
 export type Res = { ok: boolean; msg: string };
 const no = (msg: string): Res => ({ ok: false, msg }), yes = (msg: string): Res => ({ ok: true, msg });
 const spend = (c: Career, n: number) => { c.cash -= n; c.stats.spent += n; };
-export const period = (c: Career) => Math.floor((c.day - 1) / 3);
+export const period = (c: Career) => Math.floor((c.day - 1) / 2);
 
 export function buyCar(c: Career, l: Listing, dealer: string): Res {
   if (c.cash < l.price) return no(`You are $${(l.price - c.cash).toLocaleString()} short.`); if (c.cars.length >= slots(c)) return no('Your garage is full. Sell a car or upgrade the garage.');

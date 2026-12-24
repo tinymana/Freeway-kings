@@ -150,7 +150,7 @@ export class CarMesh {
     if (look.glow) { this.glowPlane = new THREE.Mesh(new THREE.PlaneGeometry(m.W * 2.2, m.L * 1.45).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blob(), color: look.glow, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); this.glowPlane.position.y = .05; this.glowPlane.renderOrder = 2; this.group.add(this.glowPlane); } void hq;
   }
   update(steer: number, dist: number, pitch: number, roll: number, brake: boolean, night: number, flash = false) {
-    this.spin = (this.spin + dist / TIRE_R) % (Math.PI * 2); this.wheels.forEach((w, i) => { w.rotation.y = i < 2 ? -steer : 0; w.children[0].rotation.x = -this.spin; }); this.body.rotation.x = -pitch; this.body.rotation.z = -roll; this.mats.head.emissiveIntensity = flash ? 9 : .12 + night * 3; this.mats.tail.emissiveIntensity = brake ? 4.5 : .1 + night * 1.5; this.mats.amber.emissiveIntensity = night * .7;
+    this.spin = (this.spin + dist / TIRE_R) % (Math.PI * 2); this.wheels.forEach((w, i) => { w.rotation.y = i < 2 ? -steer : 0; w.children[0].rotation.x = -this.spin; }); this.body.rotation.x = -pitch; this.body.rotation.z = -roll; this.mats.head.emissiveIntensity = flash ? 9 : .12 + night * 3; this.mats.tail.emissiveIntensity = brake ? 4.5 : .1 + night * 1.5; this.mats.amber.emissiveIntensity = night * .7; if (this.glowPlane) (this.glowPlane.material as THREE.MeshBasicMaterial).opacity = .1 + night * .75;
   }
   dispose() { this.group.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) m.geometry.dispose(); }); this.mats.plate.map?.dispose(); }
 }

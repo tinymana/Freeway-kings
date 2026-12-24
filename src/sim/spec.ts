@@ -22,7 +22,7 @@ export function makeSpec(b: Build): Spec {
   const shape = (r: number) => { const f = r / redline; const l = lo * (1 - cam * .05); return f < pk ? l + (1 - l) * Math.sin((Math.max(0, f) / pk) * Math.PI / 2) ** 1.15 : 1 - (1 - hi) * ((f - pk) / (1 - pk)) ** 1.8 * (1 - cam * .15); };
   // normalise the stock curve to the advertised peak horsepower
   let best = 0; const s0 = (r: number) => { const f = r / m.redline; return f < pk0 ? lo + (1 - lo) * Math.sin((f / pk0) * Math.PI / 2) ** 1.15 : 1 - (1 - hi) * ((f - pk0) / (1 - pk0)) ** 1.8; };
-  for (let r = 1000; r <= m.redline; r += 100) best = Math.max(best, s0(r) * r); const base = (m.hp * 7121) / best;
+  for (let r = 1000; r <= m.redline; r += 100) best = Math.max(best, s0(r) * r); const base = (m.hp * 5252) / best;
   const na = (1 + [0, .015, .035, .09][lv(p, 'intake')]) * (1 + [0, .03, .055, .08][lv(p, 'exhaust')]) * (1 + [0, .03, .06][lv(p, 'header')]) * (1 + [0, .025, .05][cam]) * (1 + [0, .035, .07][lv(p, 'ecu')]) * (lv(p, 'swap') ? 1.45 : 1);
   const health = .72 + .28 * c.engine, t = lv(p, 'turbo'), sc = lv(p, 'super'), ic = lv(p, 'inter');
   const kit = [0, .55, 1.0, 1.6, 1.5][t], bst = (t ? Math.max(kit, m.boost ? m.boost + kit * .45 : kit) : m.boost) * s.boost;
@@ -30,7 +30,7 @@ export function makeSpec(b: Build): Spec {
   const stockK = m.boost ? 1 + m.boost * .78 * .82 : 1, scBar = sc && !t ? .5 : 0;
   const raw = (rpm: number, boost: number) => { const v = shape(rpm) * na * health * (kBoost(boost * bst + scBar) / stockK), cap = fuelCap * (1 - .0); return base * Math.min(v, cap); };
   const torque = (rpm: number, boost: number) => rpm < 400 ? 0 : raw(rpm, boost);
-  let hp = 0, hr = 0, tq = 0, tr = 0; for (let r = 1200; r <= redline; r += 50) { const T = torque(r, r > 1200 ? boostAt(r) : 0), P = T * r / 7121; if (P > hp) { hp = P; hr = r; } if (T > tq) { tq = T; tr = r; } }
+  let hp = 0, hr = 0, tq = 0, tr = 0; for (let r = 1200; r <= redline; r += 50) { const T = torque(r, r > 1200 ? boostAt(r) : 0), P = T * r / 5252; if (P > hp) { hp = P; hr = r; } if (T > tq) { tq = T; tr = r; } }
   const boostRpm = redline * [m.boost ? .44 : .4, .36, .46, .6, .47][t];
   function boostAt(r: number) { return bst > 0 ? Math.min(1, Math.max(0, (r - redline * [m.boost ? .3 : .3, .22, .32, .44, .33][t]) / (redline * .16))) : 0; }
   const kg = m.kg * (1 - [0, .04, .09, .15][lv(p, 'weight')]) + (lv(p, 'swap') ? 45 : 0) + [0, 12, 18, 26, 35][t] + (sc ? 25 : 0) + (lv(p, 'brace') === 2 ? 25 : 0) - [0, 6, 9, 14][lv(p, 'exhaust')] - [0, 0, 10][lv(p, 'wheels')] + 75;
@@ -53,5 +53,5 @@ export function makeSpec(b: Build): Spec {
   };
 }
 export const steadyBoost = (sp: Spec, rpm: number) => sp.boostMax > 0 ? Math.max(0, Math.min(1, (rpm - sp.boostRpm * .68) / (sp.boostRpm * .36))) : 0;
-export function dyno(sp: Spec): { rpm: number; hp: number; tq: number }[] { const o = []; for (let r = 1500; r <= sp.redline; r += 125) { const tq = sp.torque(r, steadyBoost(sp, r)); o.push({ rpm: r, tq, hp: tq * r / 7121 }); } return o; }
+export function dyno(sp: Spec): { rpm: number; hp: number; tq: number }[] { const o = []; for (let r = 1500; r <= sp.redline; r += 125) { const tq = sp.torque(r, steadyBoost(sp, r)); o.push({ rpm: r, tq, hp: tq * r / 5252 }); } return o; }
 export const freshBuild = (model: string): Build => ({ model, parts: {}, setup: { ...STOCK_SETUP }, cond: { engine: 1, trans: 1, susp: 1, body: 1, tires: 1 } });
