@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Working now
-Everything in Phase 1, plus parts of 2 to 5: the full road network, 25 cars, 6 dealers, inspections, haggling, test drives, 24 part types, setup, dyno, paint and body, wear and repair, 57 opponents, 11 crews and bosses, conditional legends, cash and pink slip races, spirit battles and sprints, day and night, rain, fog, traffic, GPS, garages, free drive with custom opponents, New Game Plus, touch, keyboard and controller.
+Everything in Phase 1, plus parts of 2 to 5: the full road network, 25 cars, 6 dealers, inspections, haggling, test drives, 24 part types, setup, dyno, paint and body, wear and repair, 57 opponents, 11 crews and bosses, conditional legends, cash and pink slip races, spirit battles and sprints, day and night, rain, fog, traffic, GPS, side mirrors, garages, free drive with custom opponents, New Game Plus, touch, keyboard and controller.
 
 ## Not built yet
 - Police, fines and impounds
