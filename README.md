@@ -2,8 +2,8 @@
 
 **Buy cheap. Build fast. Rule the freeway.** An open-world 3D street racing RPG for the browser, set on 421 miles of full-scale Southern California freeway. By Tiny Mana Studios.
 
-- `/` is the website, `/play/` is the game. Both are built into `docs/`.
-- **To publish:** repository Settings, Pages, Deploy from a branch, `main`, folder `/docs`.
+- Website source: `site.html`. Game source: `play/game.html`. Both are built into `docs/`. In dev, open `/site.html` or `/play/game.html`.
+- **Publishing:** GitHub Pages works from `main` with either `/ (root)` or `/docs`. Run `npm run build` and commit `docs/` to update the live site.
 
 ```
 npm install
