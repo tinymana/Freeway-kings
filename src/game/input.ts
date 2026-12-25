@@ -10,12 +10,23 @@ export class Controls {
     addEventListener('gamepadconnected', e => { this.padName = e.gamepad.id; this.device = 'pad'; }); void this.el;
   }
   push(a: Act) { this.q.push(a); } drain(): Act[] { return this.q.splice(0); }
-  /** Wire the on-screen pads. */
+  /** On-screen controls. State is rebuilt from the list of fingers actually on the glass at every touch event,
+   *  so hiding the controls (race dialogs, menus) can never leave a pedal stuck or a held thumb ignored. */
   bindTouch(root: HTMLElement) {
-    const z = root.querySelector<HTMLElement>('.t-steer')!, knob = root.querySelector<HTMLElement>('.t-knob')!; let id = -1, x0 = 0; const set = (x: number) => { const s = Math.max(-1, Math.min(1, x / Math.min(74, innerWidth * .15))); this.touch.steer = Math.sign(s) * Math.abs(s) ** 1.35; knob.style.transform = `translateX(${s * 52}px)`; };
-    z.addEventListener('pointerdown', e => { e.preventDefault(); this.device = 'touch'; id = e.pointerId; z.setPointerCapture(id); x0 = e.clientX; const r = z.getBoundingClientRect(); const c = r.left + r.width / 2; if (Math.abs(e.clientX - c) > r.width * .24) { x0 = c; set(e.clientX - x0); } }); z.addEventListener('pointermove', e => { if (e.pointerId === id) set(e.clientX - x0); }); const up = (e: PointerEvent) => { if (e.pointerId === id) { id = -1; set(0); } }; z.addEventListener('pointerup', up); z.addEventListener('pointercancel', up);
-    const hold = (sel: string, f: (on: boolean) => void) => { const b = root.querySelector<HTMLElement>(sel)!; const on = (e: PointerEvent) => { e.preventDefault(); this.device = 'touch'; b.setPointerCapture(e.pointerId); b.classList.add('on'); f(true); }, off = () => { b.classList.remove('on'); f(false); }; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); }; hold('.t-gas', v => this.touch.gas = v ? 1 : 0); hold('.t-brake', v => this.touch.brake = v ? 1 : 0); hold('.t-hand', v => this.touch.hand = v);
-    root.querySelectorAll<HTMLElement>('[data-act]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); this.q.push(b.dataset.act as Act); }));
+    type Role = 'steer' | 'gas' | 'brake' | 'hand' | 'act'; const el = (s: string) => root.querySelector<HTMLElement>(s)!, box = root.querySelector<HTMLElement>('.touch')!, knob = el('.t-knob'), parts: [Role, HTMLElement][] = [['steer', el('.t-steer')], ['gas', el('.t-gas')], ['brake', el('.t-brake')], ['hand', el('.t-hand')], ...[...box.querySelectorAll<HTMLElement>('[data-act]')].map(b => ['act', b] as [Role, HTMLElement])];
+    const held = new Map<number, { role: Role; x0: number }>(), shown = () => root.classList.contains('show-touch'), within = (e: HTMLElement, x: number, y: number, m: number) => { const r = e.getBoundingClientRect(); return x > r.left - m && x < r.right + m && y > r.top - m && y < r.bottom + m; };
+    const find = (x: number, y: number) => parts.find(p => within(p[1], x, y, 0)) ?? parts.find(p => within(p[1], x, y, 12));
+    const press = (id: number, x: number, y: number) => { const p = shown() ? find(x, y) : undefined; if (!p) return false; this.device = 'touch'; if (p[0] === 'act') this.q.push(p[1].dataset.act as Act); let x0 = x; if (p[0] === 'steer') { const r = p[1].getBoundingClientRect(), c = r.left + r.width / 2; if (Math.abs(x - c) > r.width * .24) x0 = c; } held.set(id, { role: p[0], x0 }); return true; };
+    const apply = (pts: { id: number; x: number; y: number }[]) => {
+      for (const id of [...held.keys()]) if (!pts.some(p => p.id === id)) held.delete(id); let st = 0, gas = 0, brake = 0, hand = false;
+      for (const p of pts) { const h = held.get(p.id); if (!h) continue; if (h.role === 'steer') { const s = Math.max(-1, Math.min(1, (p.x - h.x0) / Math.min(74, innerWidth * .15))); st = Math.sign(s) * Math.abs(s) ** 1.35; } if (h.role === 'gas' || h.role === 'brake') { if (within(parts[1][1], p.x, p.y, 0)) h.role = 'gas'; else if (within(parts[2][1], p.x, p.y, 0)) h.role = 'brake'; if (h.role === 'gas') gas = 1; else brake = 1; } if (h.role === 'hand') hand = true; }
+      this.touch = { steer: st, gas, brake, hand }; knob.style.transform = `translateX(${Math.sign(st) * Math.abs(st) ** (1 / 1.35) * 52}px)`; parts[1][1].classList.toggle('on', !!gas); parts[2][1].classList.toggle('on', !!brake); parts[3][1].classList.toggle('on', hand);
+    };
+    const list = (e: TouchEvent) => [...e.touches].map(t => ({ id: t.identifier, x: t.clientX, y: t.clientY })), o = { passive: false, capture: true } as const;
+    addEventListener('touchstart', e => { let hit = false; for (const t of [...e.changedTouches]) if (press(t.identifier, t.clientX, t.clientY)) hit = true; apply(list(e)); if (hit && e.cancelable) e.preventDefault(); }, o);
+    addEventListener('touchmove', e => { apply(list(e)); if ((held.size || shown()) && e.cancelable) e.preventDefault(); }, o); for (const k of ['touchend', 'touchcancel'] as const) addEventListener(k, e => apply(list(e)), o); addEventListener('gesturestart', e => e.preventDefault(), { passive: false } as AddEventListenerOptions);
+    // mouse, for trying the touch layout on a computer
+    const M = -99; addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && press(M, e.clientX, e.clientY)) apply([{ id: M, x: e.clientX, y: e.clientY }]); }); addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && held.has(M)) apply([{ id: M, x: e.clientX, y: e.clientY }]); }); addEventListener('pointerup', e => { if (e.pointerType === 'mouse' && held.has(M)) apply([]); });
   }
   pads() { try { return [...(navigator.getGamepads?.() ?? [])].filter(Boolean) as Gamepad[]; } catch { return []; } }
   read(dt: number, speed: number): Input {
